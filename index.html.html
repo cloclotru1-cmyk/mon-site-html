@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Valentine</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding-top: 100px;
+        background-color: white;
+    }
+
+    h1 {
+        font-size: 32px;
+        color: #d6336c;
+        margin-bottom: 50px;
+    }
+
+    button {
+        padding: 15px 35px;
+        margin: 20px;
+        font-size: 24px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    #yes {
+        background-color: #ff4d6d;
+        color: white;
+    }
+
+    #no {
+        background-color: #adb5bd;
+        color: black;
+        position: absolute;
+    }
+
+    #heart {
+        display: none;
+        font-size: 80px;
+        color: red;
+        margin-top: 50px;
+    }
+
+    #heart span {
+        display: block;
+        font-size: 36px;
+        margin-top: 20px;
+        color: #d6336c;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<h1>Alex, mon chaton d'amour, veux-tu sortir avec moi le 14 ? ❤️</h1>
+
+<button id="yes">Oui</button>
+<button id="no">Non</button>
+
+<div id="heart">❤️<span>Je t'attends bb</span></div>
+
+<script>
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+    const heart = document.getElementById("heart");
+
+    // Clique sur Oui
+    yesBtn.addEventListener("click", () => {
+        heart.style.display = "block";
+        noBtn.style.display = "none";
+    });
+
+    // Bouton Non qui fuit
+    noBtn.addEventListener("mouseover", () => {
+        const randX = Math.floor(Math.random() * (window.innerWidth - 120));
+        const randY = Math.floor(Math.random() * (window.innerHeight - 60));
+        noBtn.style.left = randX + "px";
+        noBtn.style.top = randY + "px";
+    });
+
+    noBtn.addEventListener("click", () => {
+        alert("Réessaye avec la bonne réponse 😈");
+    });
+</script>
+
+</body>
+</html>
